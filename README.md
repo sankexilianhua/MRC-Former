@@ -24,7 +24,8 @@ A hyperspectral patch contains many spectra, but its label belongs to the center
 <div align="center">
 <img src="Figure/MRC-Former.png" alt="MRC-Former architecture with PCA, hybrid convolution, SRIEA, CPSP and classification head" width="100%">
 <br>
-<sub><b>Figure 1.</b> MRC-Former architecture from the paper. The implementation details of the released training path are listed below.</sub>
+<sub><b>Figure 1.</b> The overall architecture of the proposed MRC-Former. The framework integrates PCA for dimensionality reduction, hybrid convolutions for initial
+feature embedding, and stacked stages of SRIEA and CPSP modules to construct a rotation-invariant and center-preserving multi-scale feature pyramid.</sub>
 </div>
 
 ---
