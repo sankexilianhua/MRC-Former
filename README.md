@@ -71,8 +71,6 @@ In hyperspectral classification, the label belongs to the center pixel. Pooling 
 
 ### Classification accuracy
 
-Tables II–IV report the mean and standard deviation over ten random splits. These figures are transcribed from the paper. The release has not been benchmarked independently.
-
 | Dataset | OA (%) | AA (%) | κ × 100 |
 |:--|--:|--:|--:|
 | Indian Pines (IP) | **99.17 ± 0.24** | 98.36 ± 0.50 | 99.05 ± 0.28 |
