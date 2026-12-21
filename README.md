@@ -147,7 +147,7 @@ Place the files for your dataset directly in `Data/` at the repository root. If 
 | **Pavia University** | 610 × 340 | 103 | 430–860 nm | 9 | 427 / 42,349 | ROSIS |
 | **Houston 2013** | 349 × 1905 | 144 | 380–1050 nm | 15 | 863 / 16,407 | CASI |
 
-Train / Test counts use the default splits in [train.py](train.py). For Houston 2013, [utils.py](utils.py) merges `train_lab2.tif` and `val_lab2.tif` before splitting.
+Train / Test counts use the default splits in [train.py](train.py).
 
 ---
 
