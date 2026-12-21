@@ -280,6 +280,3 @@ Rows in the confusion matrix are ground-truth classes and columns are prediction
 
 We thank the providers of Indian Pines, Pavia University and Houston 2013. The original model source credits [vit-pytorch](https://github.com/lucidrains/vit-pytorch). The implementation uses [timm](https://github.com/huggingface/pytorch-image-models) and [einops](https://github.com/arogozhnikov/einops).
 
-## 📬 Contact
-
-For code questions, please open a GitHub issue with the dataset name, command and software versions. The corresponding author of the paper is **Jiawen Lin**.
