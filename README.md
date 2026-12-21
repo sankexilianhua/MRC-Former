@@ -43,48 +43,25 @@ feature embedding, and stacked stages of SRIEA and CPSP modules to construct a r
 
 ## 🧠 Method
 
-### Components
+### 1. Symmetric Rotation-Invariant Encoding (SRIE)
 
-| Module | Location | Role |
-|:--|:--|:--|
-| `FusionVITx` → `FusionVIT` | [model.py](model.py) | Build the classifier used by the training script. |
-| `PreCNN` | [model.py](model.py) | Embed a batch of PCA patches of shape `[B, K, P, P]`. |
-| `VITBlock` · `LSGAttention` · `Mlp` | [model.py](model.py) | Add the spatial encoding, mix tokens and apply the residual updates. |
-| `PoolingCenterTrans` · `CenterPooling2` | [model.py](model.py) | Reshape tokens to a grid, expand center rows and columns, pool and flatten. |
-| `VITBranch` | [model.py](model.py) | Project the features to tokens, run attention and pooling, then apply global average pooling and a linear classifier. |
+The same land cover can appear in different orientations in remote sensing images. In the paper, SRIE uses the target pixel as a fixed reference so that a quarter turn of the patch leaves the spatial encoding unchanged. This symmetry helps self-attention recognize spatial patterns across orientations with fewer learned positional parameters.
 
-<table align="center">
-<tr>
-<td width="50%" align="center"><img src="Figure/SRIE.png" width="100%" alt="Axial and rotational expansion of the position encoding"></td>
-<td width="50%" align="center"><img src="Figure/CPSP.png" width="100%" alt="Pooling regions around the center pixel"></td>
-</tr>
-<tr>
-<td align="center"><sub><b>Figure 2.</b> Encoding construction in the paper.</sub></td>
-<td align="center"><sub><b>Figure 3.</b> Center and peripheral pooling regions.</sub></td>
-</tr>
-</table>
+<div align="center">
+<img src="Figure/SRIE.png" width="68%" alt="Axial symmetry and rotation around the target pixel">
+<br>
+<sub><b>Figure 2.</b> Axial and rotational symmetry in the spatial encoding.</sub>
+</div>
 
-### Default configuration
+### 2. Center-Preserving Symmetric Pooling (CPSP)
 
-| Setting | Value |
-|:--|:--|
-| Embedding dimension / heads / MLP hidden dimension | 64 / 2 / 12 |
-| Position mode | `is_pos=2` |
-| Pooling path | `is_cnn=1`, `pool=1`, `depth=2` |
-| Dropout / stochastic depth | 0.2 / 0.2 |
-| Loss | Cross-entropy |
-| Optimizer | Adam, learning rate 0.001, weight decay 0.000001 |
+In hyperspectral classification, the label belongs to the center pixel. Pooling it with neighbors from a different class can distort its spectral signature. The paper proposes CPSP to preserve the center pixel while aggregating the surrounding context symmetrically. This keeps the target spatially aligned across scales.
 
-**Source correspondence.** `model.py` retains the `FusionVITx` factory and parameter names from `FSpaReshapeViT_copy_ryson.py`. The selected forward path calls `layers1`, then `poolingup1`, then global pooling and the classifier. The second attention block remains registered for checkpoint compatibility and is inactive on this path.
-
-<details>
-<summary>Implementation details for comparing the code with the paper</summary>
-
-- The position code transposes a learned quadrant and reflects it along both axes. It does not explicitly tie both sides of the quadrant diagonal as in Fig. 2.
-- The original pooling indices are preserved. For a 9 × 9 input the middle output equals the input center. For 11 × 11 it averages rows 4–5 and columns 4–5 using zero-based indices. This differs from the isolated center illustrated in Fig. 4.
-- Table VIII reports 0.08 M parameters and 11.30 M FLOPs. Counting all registered parameters also includes inactive layers.
-
-</details>
+<div align="center">
+<img src="Figure/CPSP.png" width="68%" alt="The center pixel and the surrounding pooling regions">
+<br>
+<sub><b>Figure 4.</b> Symmetric pooling around the target pixel. The numbers indicate how many input pixels contribute to each output.</sub>
+</div>
 
 ---
 
