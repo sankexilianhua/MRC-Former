@@ -135,18 +135,15 @@ The code uses **Python 3.9.20**, **PyTorch 1.12.0** and **CUDA 11.3**.
 
 ## 🗂️ Data preparation
 
-Place the files for the chosen scene under `Data/` or pass their directory with `--data_dir`. The datasets and pretrained weights are not bundled.
+Place the files for your dataset in `Data/` or specify the folder with `--data_dir`.
 
-```text
-Data/
-├── Indian_pines_corrected.mat    # indian_pines_corrected
-├── Indian_pines_gt.mat           # indian_pines_gt
-├── PaviaU.mat                    # paviaU
-├── PaviaU_gt.mat                 # paviaU_gt
-├── Houston2013_AHSI.tif
-├── train_lab2.tif
-└── val_lab2.tif
-```
+| Dataset | Scene | Bands | Wavelength | Classes | Train / Test | Sensor |
+|:--|:--|--:|:--|--:|--:|:--|
+| **Indian Pines** | 145 × 145 | 200 | 400–2500 nm | 16 | 1,024 / 9,225 | AVIRIS |
+| **Pavia University** | 610 × 340 | 103 | 430–860 nm | 9 | 427 / 42,349 | ROSIS |
+| **Houston 2013** | 349 × 1905 | 144 | 380–1050 nm | 15 | 863 / 16,407 | CASI |
+
+Train / Test counts use the default splits in [train.py](train.py). For Houston 2013, [utils.py](utils.py) merges `train_lab2.tif` and `val_lab2.tif` before splitting.
 
 ---
 
