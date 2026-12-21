@@ -163,7 +163,7 @@ The following settings are the defaults in [train.py](train.py).
 | Pavia University (PU) | 11 × 11 | 20 | 1% / 99% |
 | Houston 2013 (HO) | 9 × 9 | 20 | 5% / 95% |
 
-Training uses Adam for 120 epochs with a batch size of 128, a learning rate of 10⁻³ and a weight decay of 10⁻⁶. Random rotations apply to both splits by default.
+Training uses Adam for 120 epochs with a batch size of 128, a learning rate of 10⁻³ and a weight decay of 10⁻⁶.
 
 ---
 
