@@ -88,7 +88,7 @@ In hyperspectral classification, the label belongs to the center pixel. Pooling 
 
 ### Qualitative results
 
-We show a selection of the qualitative results from Figures 6–8 of the paper. Each pair shows the ground truth on the left and MRC-Former on the right.
+Selected qualitative results are shown below. Each pair shows the ground truth on the left and MRC-Former on the right.
 
 <table align="center">
 <tr>
@@ -129,7 +129,7 @@ conda env create -f environment.yml
 conda activate mrcformer
 ```
 
-The environment uses **Python 3.9.20**, **PyTorch 1.12.0** and **CUDA 11.3** on Linux. For an existing Python 3.9 environment, run `python -m pip install -r requirements.txt`.
+The code uses **Python 3.9.20**, **PyTorch 1.12.0** and **CUDA 11.3**.
 
 ---
 
@@ -148,71 +148,35 @@ Data/
 └── val_lab2.tif
 ```
 
-| Dataset | ID | Classes | Patch size | PCA components | Train / test |
-|:--|:--:|--:|:--:|--:|:--:|
-| Indian Pines | IP | 16 | 11 × 11 | 30 | 5% / 95% |
-| Pavia University | PU | 9 | 11 × 11 | 20 | 2% / 98% |
-| Houston 2013 | HO | 15 | 9 × 9 | 20 | 5% / 95% |
-
-The splits follow Section IV-A. For Indian Pines, Table I lists 1,024 training pixels (about 10%). Use `--test_ratio 0.90` to match that count.
-
-PCA is fitted to the full scene. The split is stratified by class and excludes background pixels. For Houston 2013, the two label maps are merged before splitting.
-
 ---
 
 ## 🚀 Training
 
+```bash
+python train.py --dataset IP --flag_test train
+```
+
 ### Key settings
 
-| Setting | Paper configuration |
-|:--|:--|
-| Embedding dimension / attention heads | 64 / 2 |
-| Loss | Cross-entropy |
-| Optimizer | Adam |
-| Initial learning rate (`--learning_rate`) | 1 × 10⁻³ |
-| Weight decay (`--weight_decay`) | 1 × 10⁻⁶ |
-| Epochs (`--epochs`) | 120 |
-| Independent random splits (`--runs`) | 10 |
+The following settings are the defaults in [train.py](train.py).
 
-The commands below use the dataset settings above. They disable random rotations for the main experiment. Table VII evaluates rotations separately.
+| Dataset | Patch size | PCA components | Train / test |
+|:--|:--:|:--:|:--:|
+| Indian Pines (IP) | 11 × 11 | 30 | 10% / 90% |
+| Pavia University (PU) | 11 × 11 | 20 | 1% / 99% |
+| Houston 2013 (HO) | 9 × 9 | 20 | 5% / 95% |
 
-```bash
-python train.py --dataset IP --flag_test train --patches 11 --K 30 --test_ratio 0.95 --rotation off --runs 10
-python train.py --dataset PU --flag_test train --patches 11 --K 20 --test_ratio 0.98 --rotation off --runs 10
-python train.py --dataset HO --flag_test train --patches 9 --K 20 --test_ratio 0.95 --rotation off --runs 10
-```
-
-### Outputs
-
-```text
-log/IP/seed_42/
-├── best.pt        # Lowest mean training loss across all epochs
-├── early.pt       # Lowest mean training loss through zero-based epoch 100
-├── config.json    # Model input, split, rotation and optimizer settings
-└── metrics.json   # Test metrics for best.pt and the confusion matrix
-```
-
-Training evaluates the best training-loss checkpoint once per split. The summary groups one score per split. The early checkpoint is available for separate evaluation.
+Training uses Adam for 120 epochs with a batch size of 128, a learning rate of 10⁻³ and a weight decay of 10⁻⁶. Random rotations apply to both splits by default.
 
 ---
 
 ## 🔍 Evaluation
 
 ```bash
-python train.py --dataset IP --flag_test test --test_ratio 0.95 --rotation off --runs 10
-python train.py --dataset PU --flag_test test --test_ratio 0.98 --rotation off --runs 10
-python train.py --dataset HO --flag_test test --test_ratio 0.95 --rotation off --runs 10
+python train.py --dataset IP --flag_test test
 ```
 
-Use the same input files, preprocessing, rotation mode and split settings as in training. PCA is recomputed, so use the same software environment. Supply the path to a raw `FusionVITx` state dictionary with `--checkpoint`.
-
-> **Checkpoint safety.** Only load files you trust. PyTorch 1.12 uses pickle for checkpoint loading. The script requests `weights_only=True` on versions that support it.
-
-```bash
-python train.py --dataset IP --flag_test test --test_ratio 0.95 --rotation off --checkpoint log/IP/seed_42/early.pt --save_map
-```
-
-`--save_map` writes the ground truth, prediction and correctness images under `prediction map/<dataset>/seed_<seed>/`. These maps cover all labeled pixels, including training pixels. Metrics use only held-out pixels. With `--rotation both`, map generation samples fresh rotations.
+Use the same dataset as in training. Add `--save_map` to export classification maps. Load only trusted checkpoints.
 
 ---
 
