@@ -60,7 +60,7 @@ In hyperspectral classification, the label belongs to the center pixel. Pooling 
 <div align="center">
 <img src="Figure/CPSP.png" width="68%" alt="The center pixel and the surrounding pooling regions">
 <br>
-<sub><b>Figure 4.</b> Symmetric pooling around the target pixel. The numbers indicate how many input pixels contribute to each output.</sub>
+<sub><b>Figure 3.</b> Symmetric pooling around the target pixel. The numbers indicate how many input pixels contribute to each output.</sub>
 </div>
 
 ---
