@@ -263,8 +263,6 @@ python train.py --dataset IP --flag_test test --checkpoint log/IP/seed_42/early.
 | AA | Mean recall across classes. |
 | κ × 100 | Cohen's kappa multiplied by 100. |
 
-Rows in the confusion matrix are ground-truth classes and columns are predictions. The JSON file stores OA, AA and per-class recall as percentages.
-
 ---
 
 ## 📝 Citation
