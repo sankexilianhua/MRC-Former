@@ -108,13 +108,13 @@ MRC-Former/
 ├── model.py           # MRCFormer and its network modules
 ├── train.py           # Training, evaluation and map export
 ├── Data/              # Put the dataset files here
-│   ├─ Indian_pines_corrected.mat
-│   ├─ Indian_pines_gt.mat
-│   ├─ PaviaU.mat
-│   ├─ PaviaU_gt.mat
-│   ├─ Houston2013_AHSI.tif
-│   ├─ val_lab2.tif
-│   └─ train_lab2.tif
+│   ├── Indian_pines_corrected.mat
+│   ├── Indian_pines_gt.mat
+│   ├── PaviaU.mat
+│   ├── PaviaU_gt.mat
+│   ├── Houston2013_AHSI.tif
+│   ├── val_lab2.tif
+│   └── train_lab2.tif
 ├── DateSet.py         # IndexDS, zero padding and random rotations
 ├── utils.py           # Data loaders, PCA, pixel splits and metrics
 ├── Figure/            # Architecture, module illustrations and classification maps
