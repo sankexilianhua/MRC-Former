@@ -1,8 +1,6 @@
 <div align="center">
 
-# MRC-Former
-
-### A Multi-Scale Rotation-Invariant and Center-Preserving Transformer for Hyperspectral Image Classification
+# MRC-Former : A Multi-Scale Rotation-Invariant and Center-Preserving Transformer for Hyperspectral Image Classification
 
 **Qian Weng** · **Zhaocheng Li** · **Zengying Pan** · **Xiansheng Huang** · **Jiawen Lin**
 
