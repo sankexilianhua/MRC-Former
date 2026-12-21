@@ -15,7 +15,7 @@ from torch import nn, optim
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from model import FusionVITx
+from model import MRCFormer
 from DateSet import IndexDS
 from utils import (
     AverageMeter,
@@ -56,7 +56,7 @@ def main():
     # is_pos=2 使用对称位置编码，is_cnn=1 在当前模型配置下使用中心保留池化。
     momodel = [1, 2, 1]
     train_num_temp = [0.9, 0.99, 0.95]  # 依次为 IP、PU（UP）、HO 的测试集比例
-    model_name = "FusionVITx"  # 用于权重、分类图和结果表的命名，模型由下方 FusionVITx 构建
+    model_name = "FusionVITx"  # 用于权重、分类图和结果表的命名，模型由下方 MRCFormer 构建
     datasets = ["IP"]  # 按列表顺序训练，可选 IP、PU、HO
     for dataset in datasets:
         is_trans, is_pos, is_cnn = momodel
@@ -156,7 +156,7 @@ def main():
             print("数据集加载完成")
             min_loss = 9999  # 跟踪本次训练最低的样本加权平均损失
             min_loss_epoch = 0  # 最近一次达到最低损失的 epoch 编号
-            model = FusionVITx(
+            model = MRCFormer(
                 classes=classes,  # 输出类别数，来自 loadData
                 num_channels=K,
                 patch_size=windowSize,
@@ -361,7 +361,7 @@ def main():
 
         print("测试生成图片中·-(='—'=)`")
 
-        model = FusionVITx(classes=classes, num_channels=K, patch_size=windowSize).to(device)
+        model = MRCFormer(classes=classes, num_channels=K, patch_size=windowSize).to(device)
 
         # 使用最后一次训练的全程最低损失权重，按像素原顺序生成分类图。
         all_loader = DataLoader(dataset=allset, batch_size=batch_size, shuffle=False, num_workers=0)
