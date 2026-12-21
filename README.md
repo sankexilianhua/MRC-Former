@@ -4,8 +4,9 @@
 
 **Qian Weng** · **Zhaocheng Li** · **Zengying Pan** · **Xiansheng Huang** · **Jiawen Lin**
 
-[![Python](https://img.shields.io/badge/Python-3.10-3776AB.svg?logo=python&logoColor=white)](#installation)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.6%2B-EE4C2C.svg?logo=pytorch&logoColor=white)](#installation)
+[![Python](https://img.shields.io/badge/Python-3.9.20-3776AB.svg?logo=python&logoColor=white)](#installation)
+[![PyTorch](https://img.shields.io/badge/PyTorch-1.12.0-EE4C2C.svg?logo=pytorch&logoColor=white)](#installation)
+[![CUDA](https://img.shields.io/badge/CUDA-11.3-76B900.svg?logo=nvidia&logoColor=white)](#installation)
 [![Results](https://img.shields.io/badge/Results-IP%20%7C%20PU%20%7C%20HO-24796B.svg)](#results)
 
 PyTorch implementation of **MRC-Former** for hyperspectral image classification on Indian Pines, Pavia University and Houston 2013.
@@ -137,7 +138,8 @@ MRC-Former/
 ├── DateSet.py         # IndexDS, zero padding and random rotations
 ├── utils.py           # Data loaders, PCA, pixel splits and metrics
 ├── Figure/            # Architecture, module illustrations and classification maps
-├── requirements.txt
+├── environment.yml    # Conda environment for Linux x86-64
+├── requirements.txt   # Alternative pip installation
 ├── .gitignore
 └── README.md
 ```
@@ -150,15 +152,48 @@ The training entry point is adapted from `Train_SPA_main_ryson.py`. It imports o
 
 ## ⚙️ Installation
 
-Run the commands from the repository root. The following environment is suggested for this release.
+### Server environment
+
+The following versions come from the server export. The environment files pin the packages used by this project. Transitive dependencies may vary.
+
+| Component | Version or hardware |
+|:--|:--|
+| Platform | Linux x86-64 |
+| Python | 3.9.20 |
+| PyTorch / torchvision | 1.12.0 / 0.13.0 |
+| PyTorch CUDA build / cuDNN | 11.3 / 8.3.2 |
+| Conda CUDA toolkit | 11.3.1 |
+| NVIDIA driver | 530.30.02 |
+| GPUs | 2 × GeForce RTX 2080 SUPER, 8 GiB each |
+
+The driver reports CUDA 12.1 compatibility in `nvidia-smi`. PyTorch uses its CUDA 11.3 build. The script selects a single GPU by default. Use `--device cuda:1` for the second GPU or `--device cpu` for CPU execution.
+
+### Conda (recommended)
+
+Run these commands from the repository root.
 
 ```bash
-conda create -n mrcformer python=3.10 -y
+conda env create -f environment.yml
 conda activate mrcformer
-python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-For GPU training, select matching **torch** and **torchvision** packages from the [PyTorch installation guide](https://pytorch.org/get-started/locally/). Use `--device cpu` to select the CPU explicitly.
+### Pip alternative
+
+In a separate Python 3.9 environment on Linux x86-64, install the CUDA 11.3 wheels and project dependencies in one step.
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip check
+```
+
+### Check the installation
+
+```bash
+python -c "import torch, torchvision, timm, einops, scipy, sklearn, tifffile, spectral, PIL, tqdm; print(torch.__version__, torch.version.cuda, torch.backends.cudnn.version(), torch.cuda.is_available())"
+```
+
+The server reported PyTorch `1.12.0`, CUDA `11.3` and cuDNN `8302`. The pip build may include a `+cu113` suffix. The last value indicates whether PyTorch can access a GPU.
 
 ---
 
@@ -236,7 +271,9 @@ python train.py --dataset IP --flag_test test --save_map
 python train.py --dataset PU --flag_test test --test_ratio 0.98 --runs 10 --log_dir log/pu_2pct
 ```
 
-Use the same input files, preprocessing, rotation mode and split settings as in training. PCA is recomputed, so use the same software environment. To evaluate an existing raw `FusionVITx` state dictionary, supply its path explicitly.
+Use the same input files, preprocessing, rotation mode and split settings as in training. PCA is recomputed, so use the same software environment. Supply the path to a raw `FusionVITx` state dictionary with `--checkpoint`.
+
+> **Checkpoint safety.** Only load files you trust. PyTorch 1.12 uses pickle for checkpoint loading. The script requests `weights_only=True` on versions that support it.
 
 ```bash
 python train.py --dataset IP --flag_test test --checkpoint log/IP/seed_42/early.pt

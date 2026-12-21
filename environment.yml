@@ -1,0 +1,22 @@
+name: mrcformer
+channels:
+  - pytorch
+  - defaults
+dependencies:
+  # Linux x86-64. Pin the CUDA builds to avoid selecting CPU-only binaries.
+  - python=3.9.20
+  - pip=24.2
+  - pytorch=1.12.0=py3.9_cuda11.3_cudnn8.3.2_0
+  - torchvision=0.13.0=py39_cu113
+  - cudatoolkit=11.3.1
+  - mkl=2023.1.0
+  - numpy=1.26.4
+  - scipy=1.12.0
+  - scikit-learn=1.6.1
+  - tqdm=4.67.1
+  - pillow=11.0.0
+  - pip:
+      - einops==0.8.2
+      - timm==1.0.12
+      - tifffile==2024.8.30
+      - spectral==0.23.1
