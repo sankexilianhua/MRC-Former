@@ -33,12 +33,11 @@ feature embedding, and stacked stages of SRIEA and CPSP modules to construct a r
 
 ## ✨ Highlights
 
-| Feature | Implementation |
-|:--|:--|
-| Spectral and spatial embedding | Two 3D convolutions separate spectral and spatial filtering. Two 2D convolutions project the features to 64 channels. |
-| Lightweight attention | Learned token weights, a query projection, shared keys and values, and a Gaussian attention bias. |
-| Spatial pooling | A 9 × 9 patch yields a 5 × 5 grid. An 11 × 11 patch yields a 7 × 7 grid. |
-| Three benchmarks | The paper reports overall accuracies of **99.17%**, **98.75%** and **98.89%** on IP, PU and HO, respectively. |
+- **Proposes** a Symmetric Rotation-Invariant Encoding-based Attention (SRIEA) mechanism that embeds rotation-invariant spatial priors into self-attention via symmetric encoding expansion, enhancing orientation robustness while reducing parameter redundancy.
+
+- **Introduces** a Center-Preserving Symmetric Pooling (CPSP) strategy that explicitly retains the central pixel during downsampling, preserving spectral fidelity and mitigating spatial–spectral misalignment in multi-scale feature extraction.
+
+- **Develops** MRC-Former, a lightweight multi-scale rotation-invariant and center-preserving Transformer that achieves 99.17% overall accuracy on Indian Pines with a 48% reduction in parameters and lower FLOPs compared with state-of-the-art methods.
 
 ---
 
