@@ -109,6 +109,10 @@ MRC-Former/
 ├── train.py           # Training, evaluation and map export
 ├── Data/              # Dataset files used by train.py
 │   └── ...
+├── weight/            # Model checkpoints saved during training (.pth)
+│   └── ...
+├── img/               # Ground truth, prediction and error maps (.png)
+│   └── ...
 ├── DateSet.py         # Zero-padded patches without random rotation
 ├── utils.py           # Data loaders, PCA, pixel splits and metrics
 ├── Figure/            # Architecture, module illustrations and classification maps
@@ -155,7 +159,7 @@ Open the repository root as the working directory, select the `mrcformer` enviro
 python train.py
 ```
 
-The default run uses Indian Pines on `cuda:1` (the second GPU visible to PyTorch). Make sure at least two GPUs are visible. To switch datasets, change `datasets = ["IP"]` in [train.py](train.py) to `["PU"]` or `["HO"]`.
+The default dataset is Indian Pines. To switch datasets, change `datasets = ["IP"]` in [train.py](train.py) to `["PU"]` or `["HO"]`.
 
 ### Key settings
 
@@ -176,7 +180,6 @@ Training uses Adam for 120 epochs with a batch size of 128, a learning rate of 1
 Testing runs automatically during training and again at the end. It saves the following outputs in the working directory.
 
 - `weight/` contains both checkpoints.
-- The Excel workbook records OA, AA, κ × 100 and per-class accuracy. The default summary averages the two evaluations from a single training run.
 - `img/` contains the ground truth, prediction and error maps. Predictions use the minimum-loss checkpoint from the full run. If a plot window opens, close it to finish saving the maps.
 
 ---

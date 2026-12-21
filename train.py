@@ -40,9 +40,9 @@ def main():
 
     args = parser.parse_args()
 
-    device = torch.device("cuda:1")  # 使用当前进程可见的第 2 张 GPU
-    if torch.cuda.device_count() < 2:
-        raise RuntimeError("cuda:1 is unavailable. Check which GPUs are visible to PyTorch.")
+    device = torch.device("cuda:0")
+    if not torch.cuda.is_available():
+        raise RuntimeError("cuda:0 is unavailable.")
     torch.cuda.set_device(device)
     data_path = Path(".")  # 输出根目录为启动命令所在目录，输入数据路径由 loadData 处理
     (data_path / "weight").mkdir(exist_ok=True)
