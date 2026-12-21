@@ -173,7 +173,7 @@ Training uses Adam for 120 epochs with a batch size of 128, a learning rate of 1
 
 ## 🔍 Evaluation
 
-Testing runs automatically during training and again at the end. The script evaluates two checkpoints selected by minimum training loss, one from epochs 0–100 and one from the full run. It saves the following outputs in the working directory.
+Testing runs automatically during training and again at the end. It saves the following outputs in the working directory.
 
 - `weight/` contains both checkpoints.
 - The Excel workbook records OA, AA, κ × 100 and per-class accuracy. The default summary averages the two evaluations from a single training run.
