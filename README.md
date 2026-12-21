@@ -60,7 +60,7 @@ feature embedding, and stacked stages of SRIEA and CPSP modules to construct a r
 </tr>
 <tr>
 <td align="center"><sub><b>Figure 2.</b> Encoding construction in the paper.</sub></td>
-<td align="center"><sub><b>Figure 4.</b> Center and peripheral pooling regions.</sub></td>
+<td align="center"><sub><b>Figure 3.</b> Center and peripheral pooling regions.</sub></td>
 </tr>
 </table>
 
