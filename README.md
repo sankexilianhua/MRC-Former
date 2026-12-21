@@ -180,6 +180,7 @@ Training uses Adam for 120 epochs with a batch size of 128, a learning rate of 1
 Testing runs automatically during training and again at the end. It saves the following outputs in the working directory.
 
 - `weight/` contains both checkpoints.
+- The script appends one row to an Excel workbook (`.xlsx`) in the working directory for each dataset. It reports the mean and standard deviation of OA, AA, κ × 100 and per-class accuracy across both checkpoints and all runs.
 - `img/` contains the ground truth, prediction and error maps. Predictions use the minimum-loss checkpoint from the full run. If a plot window opens, close it to finish saving the maps.
 
 ---
