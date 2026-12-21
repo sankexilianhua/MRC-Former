@@ -79,8 +79,6 @@ In hyperspectral classification, the label belongs to the center pixel. Pooling 
 
 ### Ablation study
 
-Overall accuracy (%) from Table V. A check mark indicates that the module is enabled.
-
 | SRIEA | CPSP | IP | PU | HO |
 |:--:|:--:|--:|--:|--:|
 | × | × | 98.69 | 98.46 | 98.17 |
