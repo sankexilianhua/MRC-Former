@@ -109,7 +109,7 @@ MRC-Former/
 ├── train.py           # Training, evaluation and map export
 ├── Data/              # Dataset files used by train.py
 │   └── ...
-├── DateSet.py         # IndexDS, zero padding and random rotations
+├── DateSet.py         # Zero-padded patches without random rotation
 ├── utils.py           # Data loaders, PCA, pixel splits and metrics
 ├── Figure/            # Architecture, module illustrations and classification maps
 ├── environment.yml    # Conda environment for Linux x86-64
@@ -135,7 +135,7 @@ The code uses **Python 3.9.20**, **PyTorch 1.12.0** and **CUDA 11.3**.
 
 ## 🗂️ Data preparation
 
-Place the files for your dataset in `Data/` or specify the folder with `--data_dir`.
+Place the files for your dataset directly in `Data/` at the repository root. If `../Test/datasets/` exists, the loader checks it first. Set `MRC_DATA_DIR` to select a specific folder.
 
 | Dataset | Scene | Bands | Wavelength | Classes | Train / Test | Sensor |
 |:--|:--|--:|:--|--:|--:|:--|
@@ -149,9 +149,13 @@ Train / Test counts use the default splits in [train.py](train.py). For Houston 
 
 ## 🚀 Training
 
+Open the repository root as the working directory, select the `mrcformer` environment and click **Run** in [train.py](train.py). The equivalent terminal command takes no arguments.
+
 ```bash
-python train.py --dataset IP --flag_test train
+python train.py
 ```
+
+The default run uses Indian Pines on `cuda:1` (the second GPU visible to PyTorch). Make sure at least two GPUs are visible. To switch datasets, change `datasets = ["IP"]` in [train.py](train.py) to `["PU"]` or `["HO"]`.
 
 ### Key settings
 
@@ -169,11 +173,11 @@ Training uses Adam for 120 epochs with a batch size of 128, a learning rate of 1
 
 ## 🔍 Evaluation
 
-```bash
-python train.py --dataset IP --flag_test test
-```
+Testing runs automatically during training and again at the end. The script evaluates two checkpoints selected by minimum training loss, one from epochs 0–100 and one from the full run. It saves the following outputs in the working directory.
 
-Use the same dataset as in training. Add `--save_map` to export classification maps. Load only trusted checkpoints.
+- `weight/` contains both checkpoints.
+- The Excel workbook records OA, AA, κ × 100 and per-class accuracy. The default summary averages the two evaluations from a single training run.
+- `img/` contains the ground truth, prediction and error maps. Predictions use the minimum-loss checkpoint from the full run. If a plot window opens, close it to finish saving the maps.
 
 ---
 

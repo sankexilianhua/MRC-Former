@@ -2,7 +2,10 @@
 # Original implementation credits https://github.com/lucidrains/vit-pytorch
 import torch
 from torch import nn
-from timm.layers import DropPath, trunc_normal_
+try:
+    from timm.layers import DropPath, trunc_normal_
+except ImportError:
+    from timm.models.layers import DropPath, trunc_normal_
 from einops import rearrange, repeat
 from einops.layers.torch import Rearrange
 
@@ -106,6 +109,7 @@ class VITBlock(nn.Module):
             in_features=dim, hidden_features=mlp_hidden_dim, act_layer=act_layer, drop=drop
         )
         self.norm3 = norm_layer(dim)
+        print("is_pos:", is_pos, "is_cnn", is_cnn)
 
     def forward(self, x):
         if self.is_pos == 1:
@@ -303,6 +307,7 @@ class MRCFormerNetwork(nn.Module):
         is_trans=1,
     ):
         super(MRCFormerNetwork, self).__init__()
+        print("is_trans:", is_trans)
         self.is_trans = is_trans
         self.is_cnn = is_cnn
         self.ture_patch_size = patch_size
@@ -373,7 +378,7 @@ class LSGAttention(nn.Module):
         totalpixel = self.att_inputsize * self.att_inputsize
         gauss_coords_h = torch.arange(totalpixel) - int((totalpixel - 1) / 2)
         gauss_coords_w = torch.arange(totalpixel) - int((totalpixel - 1) / 2)
-        gauss_x, gauss_y = torch.meshgrid([gauss_coords_h, gauss_coords_w])
+        gauss_x, gauss_y = torch.meshgrid([gauss_coords_h, gauss_coords_w], indexing="ij")
         sigma = 10
         gauss_pos_index = torch.exp(
             torch.true_divide(-(gauss_x ** 2 + gauss_y ** 2), (2 * sigma ** 2))
@@ -544,6 +549,7 @@ def MRCFormer(
     depth=2,
     head=2,
 ):
+    print(depth)
     return MRCFormerNetwork(
         in_channels=num_channels,
         cnn_patch_size=9,
@@ -561,3 +567,6 @@ def MRCFormer(
         is_cnn=is_cnn,
         is_trans=is_trans,
     )
+
+
+FusionVITx = MRCFormer

@@ -15,9 +15,18 @@ from sklearn.metrics import (
 )
 
 
-def loadData(name, data_path="Data"):
+def loadData(name):
+    data_path = os.environ.get("MRC_DATA_DIR")
+    if not data_path:
+        data_path = os.path.join(os.path.dirname(os.getcwd()), "Test/datasets/")
+        if not os.path.isdir(data_path):
+            data_path = "Data"
+            if not os.path.isdir(data_path) and os.path.basename(os.getcwd()) == "pytorch":
+                data_path = "../../datasets"
+    print(data_path)
     if name == "IP":
         data = sio.loadmat(os.path.join(data_path, "Indian_pines_corrected.mat"))
+        print(data["__header__"], data["__version__"], data["__globals__"])
         data = data["indian_pines_corrected"]
         labels = sio.loadmat(os.path.join(data_path, "Indian_pines_gt.mat"))["indian_pines_gt"]
         classes = 16
@@ -39,7 +48,8 @@ def loadData(name, data_path="Data"):
             "Buildings-Grass-Trees-Drives",
             "Stone-Steel-Towers",
         ]
-    elif name == "PU":
+        print(data.shape)
+    elif name in ("PU", "UP"):
         data = sio.loadmat(os.path.join(data_path, "PaviaU.mat"))["paviaU"]
         labels = sio.loadmat(os.path.join(data_path, "PaviaU_gt.mat"))["paviaU_gt"]
         classes = 9
@@ -86,12 +96,6 @@ def loadData(name, data_path="Data"):
         labels = all_labels
     else:
         raise ValueError("Choose IP, PU or HO")
-    if data.ndim == 3 and data.shape[1:] == labels.shape:
-        data = data.transpose(1, 2, 0)
-    if data.ndim != 3 or data.shape[:2] != labels.shape:
-        raise ValueError(f"Image and labels differ in size: {data.shape}, {labels.shape}")
-    if not np.array_equal(np.unique(labels[labels != 0]), np.arange(1, classes + 1)):
-        raise ValueError(f"Expected background 0 and class IDs 1 through {classes}")
     return data, labels, target_names, classes
 
 
@@ -113,6 +117,7 @@ def applyPCA(X, y, numComponents=75):
 def createImageIndex(X, y, removeZeroLabels=True):
     patchesData = np.zeros((X.shape[0] * X.shape[1], 2))
     patchesLabels = np.zeros((X.shape[0] * X.shape[1]))
+    print(patchesLabels.shape, 1)
     patchIndex = 0
     for r in range(X.shape[0]):
         for c in range(X.shape[1]):
@@ -121,9 +126,11 @@ def createImageIndex(X, y, removeZeroLabels=True):
             patchesLabels[patchIndex] = y[r, c]
             patchIndex = patchIndex + 1
     if removeZeroLabels:
+        print(patchesLabels.shape, 1.5)
         patchesData = patchesData[patchesLabels > 0, :]
         patchesLabels = patchesLabels[patchesLabels > 0]
         patchesLabels -= 1
+        print(patchesLabels.shape, 2)
     return patchesData, patchesLabels
 
 
