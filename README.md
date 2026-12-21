@@ -105,7 +105,7 @@ Selected qualitative results are shown below. Each pair shows the ground truth o
 
 ```text
 MRC-Former/
-├── model.py           # FusionVITx and its network modules
+├── model.py           # MRCFormer and its network modules
 ├── train.py           # Training, evaluation and map export
 ├── DateSet.py         # IndexDS, zero padding and random rotations
 ├── utils.py           # Data loaders, PCA, pixel splits and metrics
@@ -116,7 +116,7 @@ MRC-Former/
 └── README.md
 ```
 
-The training entry point is adapted from `Train_SPA_main_ryson.py`. It imports only `FusionVITx` and uses PyTorch's built-in cross-entropy loss.
+The training entry point is adapted from `Train_SPA_main_ryson.py`. It imports only `MRCFormer` and uses PyTorch's built-in cross-entropy loss.
 
 ---
 

@@ -1,4 +1,4 @@
-"""Train and evaluate FusionVITx. Adapted from Train_SPA_main_ryson.py."""
+"""Train and evaluate MRCFormer. Adapted from Train_SPA_main_ryson.py."""
 
 import argparse
 import inspect
@@ -13,7 +13,7 @@ from torch import nn, optim
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from model import FusionVITx
+from model import MRCFormer
 from DateSet import IndexDS
 from utils import AverageMeter, applyPCA, createImageIndex, loadData, reports, splitTrainTestSet
 
@@ -29,7 +29,7 @@ def parse_args():
     parser.add_argument("--data_dir", type=Path, default=Path(os.getenv("MRC_DATA_DIR", "Data")))
     parser.add_argument("--log_dir", type=Path, default=Path("log"))
     parser.add_argument(
-        "--checkpoint", type=Path, help="Trusted FusionVITx state dict for test mode"
+        "--checkpoint", type=Path, help="Trusted MRCFormer state dict for test mode"
     )
     parser.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--seed", type=int, default=42)
@@ -130,7 +130,7 @@ def run(args, X, y, X_index, labels, target_names, classes, seed):
     if min(len(np.unique(ytrain)), len(np.unique(ytest))) != classes:
         raise ValueError("Adjust --test_ratio to include every class in each split")
     print(f"{args.dataset} | seed {seed} | train {len(ytrain)} | test {len(ytest)}")
-    model = FusionVITx(
+    model = MRCFormer(
         classes=classes,
         num_channels=args.K,
         patch_size=args.patches,

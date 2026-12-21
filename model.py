@@ -274,7 +274,7 @@ class VITBranch(nn.Module):
         return f"dim={self.dim}, num_heads={self.num_heads}"
 
 
-class FusionVIT(nn.Module):
+class MRCFormerNetwork(nn.Module):
     """MRC-Former classifier for PCA patches of shape (B, bands, H, W)."""
 
     def __init__(
@@ -302,7 +302,7 @@ class FusionVIT(nn.Module):
         is_cnn=1,
         is_trans=1,
     ):
-        super(FusionVIT, self).__init__()
+        super(MRCFormerNetwork, self).__init__()
         self.is_trans = is_trans
         self.is_cnn = is_cnn
         self.ture_patch_size = patch_size
@@ -532,7 +532,7 @@ def getPatch(patch, deep):
     return new_patch
 
 
-def FusionVITx(
+def MRCFormer(
     num_channels=30,
     patch_size=21,
     classes=16,
@@ -544,7 +544,7 @@ def FusionVITx(
     depth=2,
     head=2,
 ):
-    return FusionVIT(
+    return MRCFormerNetwork(
         in_channels=num_channels,
         cnn_patch_size=9,
         out_chanels=64,
