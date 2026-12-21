@@ -1,8 +1,8 @@
-﻿<div align="center">
+<div align="center">
 
 # MRC-Former : A Multi-Scale Rotation-Invariant and Center-Preserving Transformer for Hyperspectral Image Classification
 
-**Qian Weng** 路 **Zhaocheng Li** 路 **Zengying Pan** 路 **Xiansheng Huang** 路 **Jiawen Lin**
+**Qian Weng** · **Zhaocheng Li** · **Zengying Pan** · **Xiansheng Huang** · **Jiawen Lin**
 
 [![Python](https://img.shields.io/badge/Python-3.9.20-3776AB.svg?logo=python&logoColor=white)](#installation)
 [![PyTorch](https://img.shields.io/badge/PyTorch-1.12.0-EE4C2C.svg?logo=pytorch&logoColor=white)](#installation)
@@ -15,7 +15,7 @@ PyTorch implementation of MRC-Former: A Multi-Scale Rotation-Invariant and Cente
 
 ---
 
-## 馃摉 Overview
+## 📖 Overview
 
 A hyperspectral patch contains many spectra, but its label belongs to the center pixel. MRC-Former uses the surrounding pixels to provide context while tracking the target through spatial downsampling. The paper introduces two modules for this task.
 
@@ -31,17 +31,17 @@ feature embedding, and stacked stages of SRIEA and CPSP modules to construct a r
 
 ---
 
-## 鉁?Highlights
+## ✨ Highlights
 
 - **Proposes** a Symmetric Rotation-Invariant Encoding-based Attention (SRIEA) mechanism that embeds rotation-invariant spatial priors into self-attention via symmetric encoding expansion, enhancing orientation robustness while reducing parameter redundancy.
 
-- **Introduces** a Center-Preserving Symmetric Pooling (CPSP) strategy that explicitly retains the central pixel during downsampling, preserving spectral fidelity and mitigating spatial鈥搒pectral misalignment in multi-scale feature extraction.
+- **Introduces** a Center-Preserving Symmetric Pooling (CPSP) strategy that explicitly retains the central pixel during downsampling, preserving spectral fidelity and mitigating spatial–spectral misalignment in multi-scale feature extraction.
 
 - **Develops** MRC-Former, a lightweight multi-scale rotation-invariant and center-preserving Transformer that achieves 99.17% overall accuracy on Indian Pines with a 48% reduction in parameters and lower FLOPs compared with state-of-the-art methods.
 
 ---
 
-## 馃 Method
+## 🧠 Method
 
 ### 1. Symmetric Rotation-Invariant Encoding (SRIE)
 
@@ -67,24 +67,24 @@ In hyperspectral classification, the label belongs to the center pixel. Pooling 
 
 <a id="results"></a>
 
-## 馃搳 Results
+## 📊 Results
 
 ### Classification accuracy
 
-| Dataset | OA (%) | AA (%) | 魏 脳 100 |
+| Dataset | OA (%) | AA (%) | κ × 100 |
 |:--|--:|--:|--:|
-| Indian Pines (IP) | **99.17 卤 0.24** | 98.36 卤 0.50 | 99.05 卤 0.28 |
-| Pavia University (PU) | **98.75 卤 0.10** | 97.59 卤 0.24 | 98.34 卤 0.13 |
-| Houston 2013 (HO) | **98.89 卤 0.03** | 99.04 卤 0.01 | 98.80 卤 0.03 |
+| Indian Pines (IP) | **99.17 ± 0.24** | 98.36 ± 0.50 | 99.05 ± 0.28 |
+| Pavia University (PU) | **98.75 ± 0.10** | 97.59 ± 0.24 | 98.34 ± 0.13 |
+| Houston 2013 (HO) | **98.89 ± 0.03** | 99.04 ± 0.01 | 98.80 ± 0.03 |
 
 ### Ablation study
 
 | SRIEA | CPSP | IP | PU | HO |
 |:--:|:--:|--:|--:|--:|
-| 脳 | 脳 | 98.69 | 98.46 | 98.17 |
-| 鉁?| 脳 | 98.79 | 98.52 | 98.24 |
-| 脳 | 鉁?| 99.11 | 98.68 | 98.34 |
-| 鉁?| 鉁?| **99.17** | **98.75** | **98.89** |
+| × | × | 98.69 | 98.46 | 98.17 |
+| ✓ | × | 98.79 | 98.52 | 98.24 |
+| × | ✓ | 99.11 | 98.68 | 98.34 |
+| ✓ | ✓ | **99.17** | **98.75** | **98.89** |
 
 ### Qualitative results
 
@@ -105,30 +105,30 @@ Selected qualitative results are shown below. Each pair shows the ground truth o
 
 ```text
 MRC-Former/
-鈹溾攢鈹€ model.py           # MRCFormer and its network modules
-鈹溾攢鈹€ train.py           # Training, evaluation and map export
-鈹溾攢鈹€ Data/              # Put the dataset files here
-鈹?  鈹溾攢鈹€ Indian_pines_corrected.mat
-鈹?  鈹溾攢鈹€ Indian_pines_gt.mat
-鈹?  鈹溾攢鈹€ PaviaU.mat
-鈹?  鈹溾攢鈹€ PaviaU_gt.mat
-鈹?  鈹溾攢鈹€ Houston2013_AHSI.tif
-鈹?  鈹溾攢鈹€ val_lab2.tif
-鈹?  鈹斺攢鈹€ train_lab2.tif
-鈹溾攢鈹€ DateSet.py         # IndexDS, zero padding and random rotations
-鈹溾攢鈹€ utils.py           # Data loaders, PCA, pixel splits and metrics
-鈹溾攢鈹€ Figure/            # Architecture, module illustrations and classification maps
-鈹溾攢鈹€ environment.yml    # Conda environment for Linux x86-64
-鈹溾攢鈹€ requirements.txt   # Alternative pip installation
-鈹溾攢鈹€ .gitignore
-鈹斺攢鈹€ README.md
+├── model.py           # MRCFormer and its network modules
+├── train.py           # Training, evaluation and map export
+├── Data/              # Put the dataset files here
+│   ├─ Indian_pines_corrected.mat
+│   ├─ Indian_pines_gt.mat
+│   ├─ PaviaU.mat
+│   ├─ PaviaU_gt.mat
+│   ├─ Houston2013_AHSI.tif
+│   ├─ val_lab2.tif
+│   └─ train_lab2.tif
+├── DateSet.py         # IndexDS, zero padding and random rotations
+├── utils.py           # Data loaders, PCA, pixel splits and metrics
+├── Figure/            # Architecture, module illustrations and classification maps
+├── environment.yml    # Conda environment for Linux x86-64
+├── requirements.txt   # Alternative pip installation
+├── .gitignore
+└── README.md
 ```
 
 ---
 
 <a id="installation"></a>
 
-## 鈿欙笍 Installation
+## ⚙️ Installation
 
 ```bash
 conda env create -f environment.yml
@@ -139,21 +139,21 @@ The code uses **Python 3.9.20**, **PyTorch 1.12.0** and **CUDA 11.3**.
 
 ---
 
-## 馃梻锔?Data preparation
+## 🗂️ Data preparation
 
 Place the files for your dataset in `Data/` or specify the folder with `--data_dir`.
 
 | Dataset | Scene | Bands | Wavelength | Classes | Train / Test | Sensor |
 |:--|:--|--:|:--|--:|--:|:--|
-| **Indian Pines** | 145 脳 145 | 200 | 400鈥?500 nm | 16 | 1,024 / 9,225 | AVIRIS |
-| **Pavia University** | 610 脳 340 | 103 | 430鈥?60 nm | 9 | 427 / 42,349 | ROSIS |
-| **Houston 2013** | 349 脳 1905 | 144 | 380鈥?050 nm | 15 | 863 / 16,407 | CASI |
+| **Indian Pines** | 145 × 145 | 200 | 400–2500 nm | 16 | 1,024 / 9,225 | AVIRIS |
+| **Pavia University** | 610 × 340 | 103 | 430–860 nm | 9 | 427 / 42,349 | ROSIS |
+| **Houston 2013** | 349 × 1905 | 144 | 380–1050 nm | 15 | 863 / 16,407 | CASI |
 
 Train / Test counts use the default splits in [train.py](train.py). For Houston 2013, [utils.py](utils.py) merges `train_lab2.tif` and `val_lab2.tif` before splitting.
 
 ---
 
-## 馃殌 Training
+## 🚀 Training
 
 ```bash
 python train.py --dataset IP --flag_test train
@@ -165,15 +165,15 @@ The following settings are the defaults in [train.py](train.py).
 
 | Dataset | Patch size | PCA components | Train / test |
 |:--|:--:|:--:|:--:|
-| Indian Pines (IP) | 11 脳 11 | 30 | 10% / 90% |
-| Pavia University (PU) | 11 脳 11 | 20 | 1% / 99% |
-| Houston 2013 (HO) | 9 脳 9 | 20 | 5% / 95% |
+| Indian Pines (IP) | 11 × 11 | 30 | 10% / 90% |
+| Pavia University (PU) | 11 × 11 | 20 | 1% / 99% |
+| Houston 2013 (HO) | 9 × 9 | 20 | 5% / 95% |
 
-Training uses Adam for 120 epochs with a batch size of 128, a learning rate of 10鈦宦?and a weight decay of 10鈦烩伓.
+Training uses Adam for 120 epochs with a batch size of 128, a learning rate of 10⁻³ and a weight decay of 10⁻⁶.
 
 ---
 
-## 馃攳 Evaluation
+## 🔍 Evaluation
 
 ```bash
 python train.py --dataset IP --flag_test test
@@ -183,17 +183,17 @@ Use the same dataset as in training. Add `--save_map` to export classification m
 
 ---
 
-## 馃搻 Metrics
+## 📐 Metrics
 
 | Metric | Definition |
 |:--|:--|
 | OA | Correct test predictions divided by the total number of test pixels. |
 | AA | Mean recall across classes. |
-| 魏 脳 100 | Cohen's kappa multiplied by 100. |
+| κ × 100 | Cohen's kappa multiplied by 100. |
 
 ---
 
-## 馃摑 Citation
+## 📝 Citation
 
 ```bibtex
 @ARTICLE{11619554,
@@ -208,8 +208,7 @@ Use the same dataset as in training. Add `--save_map` to export classification m
   doi={10.1109/JSTARS.2026.3716580}}
 ```
 
-## 馃檹 Acknowledgements
+## 🙏 Acknowledgements
 
 We thank the providers of Indian Pines, Pavia University and Houston 2013.
-
 
