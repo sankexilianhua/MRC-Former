@@ -270,10 +270,16 @@ Rows in the confusion matrix are ground-truth classes and columns are prediction
 ## 📝 Citation
 
 ```bibtex
-@misc{weng_mrcformer,
-  title  = {{MRC-Former}: A Multi-Scale Rotation-Invariant and Center-Preserving Transformer for Hyperspectral Image Classification},
-  author = {Weng, Qian and Li, Zhaocheng and Pan, Zengying and Huang, Xiansheng and Lin, Jiawen}
-}
+@ARTICLE{11619554,
+  author={Weng, Qian and Li, Zhaocheng and Pan, Zengying and Huang, Xiansheng and Lin, Jiawen},
+  journal={IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing}, 
+  title={MRC-Former: A Multiscale Rotation-Invariant and Center-Preserving Transformer for Hyperspectral Image Classification}, 
+  year={2026},
+  volume={19},
+  number={},
+  pages={26129-26139},
+  keywords={Modeling;Hyperspectral imaging;Image classification;Transformers;Remote sensing;Educational institutions;Computers;Training;Pixel;IP networks;Center-preserving;hyperspectral images (HSI);multiscale feature extraction;rotation invariance;transformer},
+  doi={10.1109/JSTARS.2026.3716580}}
 ```
 
 ## 🙏 Acknowledgements
