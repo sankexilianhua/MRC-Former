@@ -116,8 +116,6 @@ MRC-Former/
 └── README.md
 ```
 
-The training entry point is adapted from `Train_SPA_main_ryson.py`. It imports only `MRCFormer` and uses PyTorch's built-in cross-entropy loss.
-
 ---
 
 <a id="installation"></a>
