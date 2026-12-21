@@ -19,6 +19,7 @@ runs/
 outputs/
 checkpoints/
 weight/
+img/
 *.pth
 *.pt
 *.npz
