@@ -88,7 +88,7 @@ In hyperspectral classification, the label belongs to the center pixel. Pooling 
 
 ### Comparison with representative methods
 
-The best result for each metric is in **bold**, and the second-best is <u>underlined</u>.
+Due to the available README display width, only mean values over 10 independent runs are shown. The best result for each metric is in **bold**, and the second-best is <u>underlined</u>.
 
 <table>
 <thead>
@@ -107,45 +107,45 @@ The best result for each metric is in **bold**, and the second-best is <u>underl
 <tbody>
 <tr>
 <td>HybridSN</td>
-<td>96.70 ± 0.58</td><td>94.42 ± 1.73</td><td>96.24 ± 0.66</td>
-<td>83.14 ± 19.80</td><td>72.10 ± 30.57</td><td>72.59 ± 36.32</td>
-<td>96.73 ± 0.73</td><td>95.84 ± 1.37</td><td>96.45 ± 0.80</td>
+<td>96.70</td><td>94.42</td><td>96.24</td>
+<td>83.14</td><td>72.10</td><td>72.59</td>
+<td>96.73</td><td>95.84</td><td>96.45</td>
 </tr>
 <tr>
 <td>SSFTT</td>
-<td>98.44 ± 0.46</td><td>97.05 ± 1.24</td><td>98.22 ± 0.53</td>
-<td>97.35 ± 0.31</td><td>95.68 ± 0.78</td><td>96.48 ± 0.42</td>
-<td>98.23 ± 0.32</td><td>97.65 ± 0.77</td><td>98.08 ± 0.35</td>
+<td>98.44</td><td>97.05</td><td>98.22</td>
+<td>97.35</td><td>95.68</td><td>96.48</td>
+<td>98.23</td><td>97.65</td><td>98.08</td>
 </tr>
 <tr>
 <td>SQSFormer</td>
-<td>98.41 ± 0.14</td><td>95.83 ± 2.68</td><td>98.19 ± 0.15</td>
-<td>97.63 ± 0.61</td><td>96.09 ± 1.04</td><td>96.84 ± 0.82</td>
-<td>98.09 ± 0.45</td><td>96.82 ± 0.84</td><td>97.93 ± 0.49</td>
+<td>98.41</td><td>95.83</td><td>98.19</td>
+<td>97.63</td><td>96.09</td><td>96.84</td>
+<td>98.09</td><td>96.82</td><td>97.93</td>
 </tr>
 <tr>
 <td>SMFAT</td>
-<td><u>98.83 ± 0.04</u></td><td><u>97.59 ± 0.07</u></td><td><u>98.67 ± 0.04</u></td>
-<td>98.14 ± 0.00</td><td>97.31 ± 0.00</td><td>97.54 ± 0.00</td>
-<td><u>98.77 ± 0.00</u></td><td><u>98.71 ± 0.00</u></td><td><u>98.68 ± 0.00</u></td>
+<td><u>98.83</u></td><td><u>97.59</u></td><td><u>98.67</u></td>
+<td>98.14</td><td>97.31</td><td>97.54</td>
+<td><u>98.77</u></td><td><u>98.71</u></td><td><u>98.68</u></td>
 </tr>
 <tr>
 <td>STMamba</td>
-<td>98.34 ± 0.08</td><td>97.21 ± 0.27</td><td>98.11 ± 0.09</td>
-<td><u>98.22 ± 0.05</u></td><td>97.19 ± 0.03</td><td><u>97.64 ± 0.07</u></td>
-<td>98.28 ± 0.06</td><td>98.48 ± 0.11</td><td>98.15 ± 0.07</td>
+<td>98.34</td><td>97.21</td><td>98.11</td>
+<td><u>98.22</u></td><td>97.19</td><td><u>97.64</u></td>
+<td>98.28</td><td>98.48</td><td>98.15</td>
 </tr>
 <tr>
 <td>HyPyraMamba</td>
-<td>97.91 ± 0.01</td><td>96.71 ± 0.18</td><td>97.62 ± 0.01</td>
-<td>97.60 ± 0.37</td><td>96.30 ± 0.38</td><td>96.81 ± 0.50</td>
-<td>98.73 ± 0.01</td><td>98.75 ± 0.00</td><td>98.62 ± 0.01</td>
+<td>97.91</td><td>96.71</td><td>97.62</td>
+<td>97.60</td><td>96.30</td><td>96.81</td>
+<td>98.73</td><td>98.75</td><td>98.62</td>
 </tr>
 <tr>
 <td><strong>MRC-Former (ours)</strong></td>
-<td><strong>99.17 ± 0.24</strong></td><td><strong>98.36 ± 0.50</strong></td><td><strong>99.05 ± 0.28</strong></td>
-<td><strong>98.75 ± 0.10</strong></td><td><strong>97.59 ± 0.24</strong></td><td><strong>98.34 ± 0.13</strong></td>
-<td><strong>98.89 ± 0.03</strong></td><td><strong>99.04 ± 0.01</strong></td><td><strong>98.80 ± 0.03</strong></td>
+<td><strong>99.17</strong></td><td><strong>98.36</strong></td><td><strong>99.05</strong></td>
+<td><strong>98.75</strong></td><td><strong>97.59</strong></td><td><strong>98.34</strong></td>
+<td><strong>98.89</strong></td><td><strong>99.04</strong></td><td><strong>98.80</strong></td>
 </tr>
 </tbody>
 </table>
