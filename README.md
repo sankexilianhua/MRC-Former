@@ -126,7 +126,7 @@ Due to the available README display width, only mean values over 10 independent 
 <tr>
 <td align="center">SMFAT</td>
 <td align="center"><ins>98.83</ins></td><td align="center"><ins>97.59</ins></td><td align="center"><ins>98.67</ins></td>
-<td align="center">98.14</td><td align="center">97.31</td><td align="center">97.54</td>
+<td align="center">98.14</td><td align="center"><ins>97.31</ins></td><td align="center">97.54</td>
 <td align="center"><ins>98.77</ins></td><td align="center"><ins>98.71</ins></td><td align="center"><ins>98.68</ins></td>
 </tr>
 <tr>
