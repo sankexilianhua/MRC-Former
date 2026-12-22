@@ -72,7 +72,7 @@ In hyperspectral classification, the label belongs to the center pixel. Pooling 
 ### Classification accuracy
 
 | Dataset | OA (%) | AA (%) | κ × 100 |
-|:--|--:|--:|--:|
+|:--:|:--:|:--:|:--:|
 | Indian Pines (IP) | **99.17 ± 0.24** | 98.36 ± 0.50 | 99.05 ± 0.28 |
 | Pavia University (PU) | **98.75 ± 0.10** | 97.59 ± 0.24 | 98.34 ± 0.13 |
 | Houston 2013 (HO) | **98.89 ± 0.03** | 99.04 ± 0.01 | 98.80 ± 0.03 |
@@ -80,7 +80,7 @@ In hyperspectral classification, the label belongs to the center pixel. Pooling 
 ### Ablation study
 
 | SRIEA | CPSP | IP | PU | HO |
-|:--:|:--:|--:|--:|--:|
+|:--:|:--:|:--:|:--:|:--:|
 | × | × | 98.69 | 98.46 | 98.17 |
 | ✓ | × | 98.79 | 98.52 | 98.24 |
 | × | ✓ | 99.11 | 98.68 | 98.34 |
@@ -88,64 +88,64 @@ In hyperspectral classification, the label belongs to the center pixel. Pooling 
 
 ### Comparison with representative methods
 
-Due to the available README display width, only mean values over 10 independent runs are shown. The best result for each metric is in **bold**, and the second-best is <u>underlined</u>.
+Due to the available README display width, only mean values over 10 independent runs are shown. The best result for each metric is in **bold**, and the second-best is <ins>underlined</ins>.
 
 <table>
 <thead>
 <tr>
-<th rowspan="2">Method</th>
-<th colspan="3">Indian Pines (IP)</th>
-<th colspan="3">Pavia University (PU)</th>
-<th colspan="3">Houston 2013 (HO)</th>
+<th rowspan="2" align="center">Method</th>
+<th colspan="3" align="center">Indian Pines (IP)</th>
+<th colspan="3" align="center">Pavia University (PU)</th>
+<th colspan="3" align="center">Houston 2013 (HO)</th>
 </tr>
 <tr>
-<th>OA (%)</th><th>AA (%)</th><th>κ × 100</th>
-<th>OA (%)</th><th>AA (%)</th><th>κ × 100</th>
-<th>OA (%)</th><th>AA (%)</th><th>κ × 100</th>
+<th align="center"><small>OA (%)</small></th><th align="center"><small>AA (%)</small></th><th align="center"><small>κ × 100</small></th>
+<th align="center"><small>OA (%)</small></th><th align="center"><small>AA (%)</small></th><th align="center"><small>κ × 100</small></th>
+<th align="center"><small>OA (%)</small></th><th align="center"><small>AA (%)</small></th><th align="center"><small>κ × 100</small></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>HybridSN</td>
-<td>96.70</td><td>94.42</td><td>96.24</td>
-<td>83.14</td><td>72.10</td><td>72.59</td>
-<td>96.73</td><td>95.84</td><td>96.45</td>
+<td align="center">HybridSN</td>
+<td align="center">96.70</td><td align="center">94.42</td><td align="center">96.24</td>
+<td align="center">83.14</td><td align="center">72.10</td><td align="center">72.59</td>
+<td align="center">96.73</td><td align="center">95.84</td><td align="center">96.45</td>
 </tr>
 <tr>
-<td>SSFTT</td>
-<td>98.44</td><td>97.05</td><td>98.22</td>
-<td>97.35</td><td>95.68</td><td>96.48</td>
-<td>98.23</td><td>97.65</td><td>98.08</td>
+<td align="center">SSFTT</td>
+<td align="center">98.44</td><td align="center">97.05</td><td align="center">98.22</td>
+<td align="center">97.35</td><td align="center">95.68</td><td align="center">96.48</td>
+<td align="center">98.23</td><td align="center">97.65</td><td align="center">98.08</td>
 </tr>
 <tr>
-<td>SQSFormer</td>
-<td>98.41</td><td>95.83</td><td>98.19</td>
-<td>97.63</td><td>96.09</td><td>96.84</td>
-<td>98.09</td><td>96.82</td><td>97.93</td>
+<td align="center">SQSFormer</td>
+<td align="center">98.41</td><td align="center">95.83</td><td align="center">98.19</td>
+<td align="center">97.63</td><td align="center">96.09</td><td align="center">96.84</td>
+<td align="center">98.09</td><td align="center">96.82</td><td align="center">97.93</td>
 </tr>
 <tr>
-<td>SMFAT</td>
-<td><u>98.83</u></td><td><u>97.59</u></td><td><u>98.67</u></td>
-<td>98.14</td><td>97.31</td><td>97.54</td>
-<td><u>98.77</u></td><td><u>98.71</u></td><td><u>98.68</u></td>
+<td align="center">SMFAT</td>
+<td align="center"><ins>98.83</ins></td><td align="center"><ins>97.59</ins></td><td align="center"><ins>98.67</ins></td>
+<td align="center">98.14</td><td align="center">97.31</td><td align="center">97.54</td>
+<td align="center"><ins>98.77</ins></td><td align="center"><ins>98.71</ins></td><td align="center"><ins>98.68</ins></td>
 </tr>
 <tr>
-<td>STMamba</td>
-<td>98.34</td><td>97.21</td><td>98.11</td>
-<td><u>98.22</u></td><td>97.19</td><td><u>97.64</u></td>
-<td>98.28</td><td>98.48</td><td>98.15</td>
+<td align="center">STMamba</td>
+<td align="center">98.34</td><td align="center">97.21</td><td align="center">98.11</td>
+<td align="center"><ins>98.22</ins></td><td align="center">97.19</td><td align="center"><ins>97.64</ins></td>
+<td align="center">98.28</td><td align="center">98.48</td><td align="center">98.15</td>
 </tr>
 <tr>
-<td>HyPyraMamba</td>
-<td>97.91</td><td>96.71</td><td>97.62</td>
-<td>97.60</td><td>96.30</td><td>96.81</td>
-<td>98.73</td><td>98.75</td><td>98.62</td>
+<td align="center">HyPyraMamba</td>
+<td align="center">97.91</td><td align="center">96.71</td><td align="center">97.62</td>
+<td align="center">97.60</td><td align="center">96.30</td><td align="center">96.81</td>
+<td align="center">98.73</td><td align="center">98.75</td><td align="center">98.62</td>
 </tr>
 <tr>
-<td><strong>MRC-Former (ours)</strong></td>
-<td><strong>99.17</strong></td><td><strong>98.36</strong></td><td><strong>99.05</strong></td>
-<td><strong>98.75</strong></td><td><strong>97.59</strong></td><td><strong>98.34</strong></td>
-<td><strong>98.89</strong></td><td><strong>99.04</strong></td><td><strong>98.80</strong></td>
+<td align="center"><strong>MRC-Former (ours)</strong></td>
+<td align="center"><strong>99.17</strong></td><td align="center"><strong>98.36</strong></td><td align="center"><strong>99.05</strong></td>
+<td align="center"><strong>98.75</strong></td><td align="center"><strong>97.59</strong></td><td align="center"><strong>98.34</strong></td>
+<td align="center"><strong>98.89</strong></td><td align="center"><strong>99.04</strong></td><td align="center"><strong>98.80</strong></td>
 </tr>
 </tbody>
 </table>
@@ -206,7 +206,7 @@ The code uses **Python 3.9.20**, **PyTorch 1.12.0** and **CUDA 11.3**.
 Place the files for your dataset directly in `Data/` at the repository root. If `../Test/datasets/` exists, the loader checks it first. Set `MRC_DATA_DIR` to select a specific folder.
 
 | Dataset | Scene | Bands | Wavelength | Classes | Train / Test | Sensor |
-|:--|:--|--:|:--|--:|--:|:--|
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | **Indian Pines** | 145 × 145 | 200 | 400–2500 nm | 16 | 1,024 / 9,225 | AVIRIS |
 | **Pavia University** | 610 × 340 | 103 | 430–860 nm | 9 | 427 / 42,349 | ROSIS |
 | **Houston 2013** | 349 × 1905 | 144 | 380–1050 nm | 15 | 863 / 16,407 | CASI |
@@ -230,7 +230,7 @@ The default dataset is Indian Pines. To switch datasets, change `datasets = ["IP
 The following settings are the defaults in [train.py](train.py).
 
 | Dataset | Patch size | PCA components | Train / test |
-|:--|:--:|:--:|:--:|
+|:--:|:--:|:--:|:--:|
 | Indian Pines (IP) | 11 × 11 | 30 | 10% / 90% |
 | Pavia University (PU) | 11 × 11 | 20 | 1% / 99% |
 | Houston 2013 (HO) | 9 × 9 | 20 | 5% / 95% |
@@ -252,7 +252,7 @@ Testing runs automatically during training and again at the end. It saves the fo
 ## 📐 Metrics
 
 | Metric | Definition |
-|:--|:--|
+|:--:|:--:|
 | OA | Correct test predictions divided by the total number of test pixels. |
 | AA | Mean recall across classes. |
 | κ × 100 | Cohen's kappa multiplied by 100. |
