@@ -88,7 +88,7 @@ In hyperspectral classification, the label belongs to the center pixel. Pooling 
 
 ### Comparison with representative methods
 
-The values are mean ± standard deviation over 10 independent runs. The best result for each metric is in **bold**, and the second-best is <u>underlined</u>.
+The best result for each metric is in **bold**, and the second-best is <u>underlined</u>.
 
 <table>
 <thead>
